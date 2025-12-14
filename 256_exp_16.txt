@@ -1,0 +1,563 @@
+gap> LoadPackage("LocalNR");
+gap> A:=AllSmallGroups(256);;
+gap> Size(A);
+56092
+gap> FG:=Filtered(A,x->Size(MinimalGeneratingSet(x))=2);;
+gap> Size(FG);
+540
+gap> FG_16:=Filtered(FG,x->Exponent(x)=16);;
+gap> Size(FG_16);
+263
+gap> FEL:=Filtered(FG_16,x->IsEndoCyclicGroup(x));;
+gap> Size(FEL);
+107
+gap> List(FEL,IdGroup);
+[ [ 256, 39 ], [ 256, 40 ], [ 256, 41 ], [ 256, 42 ], [ 256, 43 ], [ 256, 44 ], [ 256, 45 ], [ 256, 46 ],  [ 256, 47 ], [ 256, 48 ], [ 256, 49 ], [ 256, 50 ], 
+[ 256, 51 ], [ 256, 52 ], [ 256, 53 ], [ 256, 54 ],
+  [ 256, 56 ], [ 256, 57 ], [ 256, 58 ], [ 256, 59 ], [ 256, 64 ], [ 256, 80 ], [ 256, 84 ], [ 256, 87 ],
+  [ 256, 88 ], [ 256, 89 ], [ 256, 90 ], [ 256, 93 ], [ 256, 95 ], [ 256, 96 ], [ 256, 97 ], [ 256, 98 ],
+  [ 256, 99 ], [ 256, 100 ], [ 256, 101 ], [ 256, 102 ], [ 256, 104 ], [ 256, 105 ], [ 256, 106 ], [ 256, 107 ],
+  [ 256, 108 ], [ 256, 109 ], [ 256, 113 ], [ 256, 114 ], [ 256, 115 ], [ 256, 116 ], [ 256, 121 ],
+  [ 256, 124 ], [ 256, 125 ], [ 256, 126 ], [ 256, 127 ], [ 256, 130 ], [ 256, 131 ], [ 256, 133 ],
+  [ 256, 134 ], [ 256, 136 ], [ 256, 137 ], [ 256, 139 ], [ 256, 140 ], [ 256, 151 ], [ 256, 155 ],
+  [ 256, 159 ], [ 256, 160 ], [ 256, 161 ], [ 256, 162 ], [ 256, 163 ], [ 256, 164 ], [ 256, 165 ],
+  [ 256, 166 ], [ 256, 167 ], [ 256, 168 ], [ 256, 169 ], [ 256, 170 ], [ 256, 171 ], [ 256, 172 ],
+  [ 256, 173 ], [ 256, 174 ], [ 256, 179 ], [ 256, 180 ], [ 256, 181 ], [ 256, 182 ], [ 256, 183 ],
+  [ 256, 184 ], [ 256, 185 ], [ 256, 186 ], [ 256, 187 ], [ 256, 197 ], [ 256, 218 ], [ 256, 221 ],
+  [ 256, 242 ], [ 256, 246 ], [ 256, 250 ], [ 256, 256 ], [ 256, 257 ], [ 256, 328 ], [ 256, 329 ],
+  [ 256, 330 ], [ 256, 331 ], [ 256, 344 ], [ 256, 345 ], [ 256, 348 ], [ 256, 349 ], [ 256, 356 ],
+  [ 256, 357 ], [ 256, 361 ], [ 256, 362 ], [ 256, 384 ] ]
+gap> F:=Filtered(List(SmallGroup(256,39)),x->Order(x)=16);;
+gap> Size(F);
+192
+gap> F:=Filtered(List(SmallGroup(256,40)),x->Order(x)=16);;
+gap> Size(F);
+192
+gap> F:=Filtered(List(SmallGroup(256,41)),x->Order(x)=16);;
+gap> Size(F);
+192
+gap> F:=Filtered(List(SmallGroup(256,42)),x->Order(x)=16);;
+gap> Size(F);
+128
+gap> F:=Filtered(List(SmallGroup(256,43)),x->Order(x)=16);;
+gap> Size(F);
+128
+gap> F:=Filtered(List(SmallGroup(256,44)),x->Order(x)=16);;
+gap> Size(F);
+128
+gap> F:=Filtered(List(SmallGroup(256,45)),x->Order(x)=16);;
+gap> Size(F);
+128
+gap> F:=Filtered(List(SmallGroup(256,46)),x->Order(x)=16);;
+gap> Size(F);
+128
+gap> F:=Filtered(List(SmallGroup(256,47)),x->Order(x)=16);;
+gap> Size(F);
+128
+gap> F:=Filtered(List(SmallGroup(256,48)),x->Order(x)=16);;
+gap> Size(F);
+128
+gap> F:=Filtered(List(SmallGroup(256,49)),x->Order(x)=16);;
+gap> Size(F);
+128
+gap> F:=Filtered(List(SmallGroup(256,50)),x->Order(x)=16);;
+gap> Size(F);
+128
+gap> F:=Filtered(List(SmallGroup(256,51)),x->Order(x)=16);;
+gap> Size(F);
+128
+gap> F:=Filtered(List(SmallGroup(256,52)),x->Order(x)=16);;
+gap> Size(F);
+128
+gap> F:=Filtered(List(SmallGroup(256,53)),x->Order(x)=16);;
+gap> Size(F);
+128
+gap> F:=Filtered(List(SmallGroup(256,54)),x->Order(x)=16);;
+gap> Size(F);
+128
+gap> F:=Filtered(List(SmallGroup(256,56)),x->Order(x)=16);;
+gap> Size(F);
+128
+gap> F:=Filtered(List(SmallGroup(256,57)),x->Order(x)=16);;
+gap> Size(F);
+128
+gap> F:=Filtered(List(SmallGroup(256,58)),x->Order(x)=16);;
+gap> Size(F);
+128
+gap> F:=Filtered(List(SmallGroup(256,59)),x->Order(x)=16);;
+gap> Size(F);
+128
+gap> F:=Filtered(List(SmallGroup(256,64)),x->Order(x)=16);;
+gap> Size(F);
+64
+gap> F:=Filtered(List(SmallGroup(256,80)),x->Order(x)=16);;
+gap> Size(F);
+128
+gap> F:=Filtered(List(SmallGroup(256,84)),x->Order(x)=16);;
+gap> Size(F);
+128
+gap> F:=Filtered(List(SmallGroup(256,87)),x->Order(x)=16);;
+gap> Size(F);
+192
+gap> F:=Filtered(List(SmallGroup(256,88)),x->Order(x)=16);;
+gap> Size(F);
+192
+gap> F:=Filtered(List(SmallGroup(256,89)),x->Order(x)=16);;
+gap> Size(F);
+192
+gap> F:=Filtered(List(SmallGroup(256,90)),x->Order(x)=16);;
+gap> Size(F);
+128
+gap> F:=Filtered(List(SmallGroup(256,93)),x->Order(x)=16);;
+gap> Size(F);
+128
+gap> F:=Filtered(List(SmallGroup(256,95)),x->Order(x)=16);;
+gap> Size(F);
+128
+gap> F:=Filtered(List(SmallGroup(256,96)),x->Order(x)=16);;
+gap> Size(F);
+128
+gap> F:=Filtered(List(SmallGroup(256,97)),x->Order(x)=16);;
+gap> Size(F);
+64
+gap> F:=Filtered(List(SmallGroup(256,98)),x->Order(x)=16);;
+gap> Size(F);
+64
+gap> F:=Filtered(List(SmallGroup(256,99)),x->Order(x)=16);;
+gap> Size(F);
+64
+gap> F:=Filtered(List(SmallGroup(256,100)),x->Order(x)=16);;
+gap> Size(F);
+64
+gap> F:=Filtered(List(SmallGroup(256,101)),x->Order(x)=16);;
+gap> Size(F);
+64
+gap> F:=Filtered(List(SmallGroup(256,102)),x->Order(x)=16);;
+gap> Size(F);
+64
+gap> F:=Filtered(List(SmallGroup(256,104)),x->Order(x)=16);;
+gap> Size(F);
+128
+gap> F:=Filtered(List(SmallGroup(256,105)),x->Order(x)=16);;
+gap> Size(F);
+128
+gap> F:=Filtered(List(SmallGroup(256,106)),x->Order(x)=16);;
+gap> Size(F);
+128
+gap> F:=Filtered(List(SmallGroup(256,107)),x->Order(x)=16);;
+gap> Size(F);
+64
+gap> F:=Filtered(List(SmallGroup(256,108)),x->Order(x)=16);;
+gap> Size(F);
+64
+gap> F:=Filtered(List(SmallGroup(256,109)),x->Order(x)=16);;
+gap> Size(F);
+64
+gap> F:=Filtered(List(SmallGroup(256,113)),x->Order(x)=16);;
+gap> Size(F);
+64
+gap> F:=Filtered(List(SmallGroup(256,114)),x->Order(x)=16);;
+gap> Size(F);
+64
+gap> F:=Filtered(List(SmallGroup(256,115)),x->Order(x)=16);;
+gap> Size(F);
+64
+gap> F:=Filtered(List(SmallGroup(256,116)),x->Order(x)=16);;
+gap> Size(F);
+128
+gap> F:=Filtered(List(SmallGroup(256,117)),x->Order(x)=16);;
+gap> Size(F);
+0
+gap> F:=Filtered(List(SmallGroup(256,121)),x->Order(x)=16);;
+gap> Size(F);
+128
+gap> F:=Filtered(List(SmallGroup(256,124)),x->Order(x)=16);;
+gap> Size(F);
+128
+gap> F:=Filtered(List(SmallGroup(256,125)),x->Order(x)=16);;
+gap> Size(F);
+128
+gap> F:=Filtered(List(SmallGroup(256,126)),x->Order(x)=16);;
+gap> Size(F);
+128
+gap> F:=Filtered(List(SmallGroup(256,127)),x->Order(x)=16);;
+gap> Size(F);
+128
+gap>
+gap> F:=Filtered(List(SmallGroup(256,130)),x->Order(x)=16);;
+gap> Size(F);
+128
+gap> F:=Filtered(List(SmallGroup(256,131)),x->Order(x)=16);;
+gap> Size(F);
+128
+gap> F:=Filtered(List(SmallGroup(256,133)),x->Order(x)=16);;
+gap>
+gap> Size(F);
+128
+gap> F:=Filtered(List(SmallGroup(256,134)),x->Order(x)=16);;
+gap> Size(F);
+128
+gap> F:=Filtered(List(SmallGroup(256,136)),x->Order(x)=16);;
+gap> Size(F);
+128
+gap> F:=Filtered(List(SmallGroup(256,139)),x->Order(x)=16);;
+gap> Size(F);
+128
+gap> F:=Filtered(List(SmallGroup(256,140)),x->Order(x)=16);;
+gap> Size(F);
+128
+gap> F:=Filtered(List(SmallGroup(256,151)),x->Order(x)=16);;
+gap> Size(F);
+128
+gap> F:=Filtered(List(SmallGroup(256,159)),x->Order(x)=16);;
+gap> Size(F);
+64
+gap> F:=Filtered(List(SmallGroup(256,160)),x->Order(x)=16);;
+gap> Size(F);
+64
+gap> F:=Filtered(List(SmallGroup(256,161)),x->Order(x)=16);;
+gap> Size(F);
+64
+gap> F:=Filtered(List(SmallGroup(256,162)),x->Order(x)=16);;
+gap> Size(F);
+64
+gap> F:=Filtered(List(SmallGroup(256,163)),x->Order(x)=16);;
+gap> Size(F);
+64
+gap> F:=Filtered(List(SmallGroup(256,164)),x->Order(x)=16);;
+gap> Size(F);
+64
+gap> F:=Filtered(List(SmallGroup(256,165)),x->Order(x)=16);;
+gap> Size(F);
+64
+gap> F:=Filtered(List(SmallGroup(256,166)),x->Order(x)=16);;
+gap> Size(F);
+64
+gap> F:=Filtered(List(SmallGroup(256,167)),x->Order(x)=16);;
+gap> Size(F);
+64
+gap> F:=Filtered(List(SmallGroup(256,168)),x->Order(x)=16);;
+gap> Size(F);
+64
+gap> F:=Filtered(List(SmallGroup(256,169)),x->Order(x)=16);;
+gap> Size(F);
+64
+gap> F:=Filtered(List(SmallGroup(256,170)),x->Order(x)=16);;
+gap> Size(F);
+64
+gap> F:=Filtered(List(SmallGroup(256,171)),x->Order(x)=16);;
+gap> Size(F);
+128
+gap> F:=Filtered(List(SmallGroup(256,172)),x->Order(x)=16);;
+gap> Size(F);
+128
+gap> F:=Filtered(List(SmallGroup(256,173)),x->Order(x)=16);;
+gap> Size(F);
+128
+gap> F:=Filtered(List(SmallGroup(256,174)),x->Order(x)=16);;
+gap> Size(F);
+128
+gap> F:=Filtered(List(SmallGroup(256,179)),x->Order(x)=16);;
+gap> Size(F);
+128
+gap> F:=Filtered(List(SmallGroup(256,180)),x->Order(x)=16);;
+gap> Size(F);
+128
+gap> F:=Filtered(List(SmallGroup(256,181)),x->Order(x)=16);;
+gap> Size(F);
+128
+gap> F:=Filtered(List(SmallGroup(256,182)),x->Order(x)=16);;
+gap> Size(F);
+128
+gap> F:=Filtered(List(SmallGroup(256,183)),x->Order(x)=16);;
+gap> Size(F);
+128
+gap> F:=Filtered(List(SmallGroup(256,184)),x->Order(x)=16);;
+gap> Size(F);
+128
+gap> F:=Filtered(List(SmallGroup(256,185)),x->Order(x)=16);;
+gap> Size(F);
+128
+gap> F:=Filtered(List(SmallGroup(256,186)),x->Order(x)=16);;
+gap> Size(F);
+128
+gap> F:=Filtered(List(SmallGroup(256,187)),x->Order(x)=16);;
+gap> Size(F);
+128
+gap> F:=Filtered(List(SmallGroup(256,197)),x->Order(x)=16);;
+gap> Size(F);
+128
+gap> F:=Filtered(List(SmallGroup(256,218)),x->Order(x)=16);;
+gap> Size(F);
+64
+gap> F:=Filtered(List(SmallGroup(256,221)),x->Order(x)=16);;
+gap> Size(F);
+64
+gap> F:=Filtered(List(SmallGroup(256,242)),x->Order(x)=16);;
+gap> Size(F);
+64
+gap> F:=Filtered(List(SmallGroup(256,246)),x->Order(x)=16);;
+gap> Size(F);
+64
+gap> F:=Filtered(List(SmallGroup(256,250)),x->Order(x)=16);;
+gap> Size(F);
+64
+gap> F:=Filtered(List(SmallGroup(256,256)),x->Order(x)=16);;
+gap> Size(F);
+128
+gap> F:=Filtered(List(SmallGroup(256,257)),x->Order(x)=16);;
+gap> Size(F);
+128
+gap> F:=Filtered(List(SmallGroup(256,328)),x->Order(x)=16);;
+gap> Size(F);
+128
+gap> F:=Filtered(List(SmallGroup(256,329)),x->Order(x)=16);;
+gap> Size(F);
+128
+gap> F:=Filtered(List(SmallGroup(256,330)),x->Order(x)=16);;
+gap> Size(F);
+128
+gap> F:=Filtered(List(SmallGroup(256,331)),x->Order(x)=16);;
+gap> Size(F);
+128
+gap> F:=Filtered(List(SmallGroup(256,344)),x->Order(x)=16);;
+gap> Size(F);
+128
+gap> F:=Filtered(List(SmallGroup(256,345)),x->Order(x)=16);;
+gap> Size(F);
+128
+gap> F:=Filtered(List(SmallGroup(256,348)),x->Order(x)=16);;
+gap> Size(F);
+128
+gap> F:=Filtered(List(SmallGroup(256,349)),x->Order(x)=16);;
+gap> Size(F);
+128
+gap> F:=Filtered(List(SmallGroup(256,356)),x->Order(x)=16);;
+gap> Size(F);
+128
+gap> F:=Filtered(List(SmallGroup(256,357)),x->Order(x)=16);;
+gap> Size(F);
+128
+gap> F:=Filtered(List(SmallGroup(256,361)),x->Order(x)=16);;
+gap> Size(F);
+128
+gap> F:=Filtered(List(SmallGroup(256,362)),x->Order(x)=16);;
+gap> Size(F);
+128
+gap> F:=Filtered(List(SmallGroup(256,384)),x->Order(x)=16);;
+gap> Size(F);
+64
+
+###
+gap> StructureDescription(SmallGroup(256,39));
+"C16 x C16"
+gap> StructureDescription(SmallGroup(256,40));
+"C16 : C16"
+gap> StructureDescription(SmallGroup(256,41));
+"C16 : C16"
+gap> StructureDescription(SmallGroup(256,42));
+"(((C16 x C2) : C2) : C2) : C2"
+gap> StructureDescription(SmallGroup(256,43));
+"(C4 x C2 x C2) : C16"
+gap> StructureDescription(SmallGroup(256,44));
+"((C4 x C2) : C16) : C2"
+gap> StructureDescription(SmallGroup(256,45));
+"(C2 x Q8) : C16"
+gap> StructureDescription(SmallGroup(256,46));
+"(((C16 x C2) : C2) : C2) : C2"
+gap> StructureDescription(SmallGroup(256,47));
+"(C4 x C2) . ((C2 x C2 x C2) : C4) = (C4 x C2 x C2) . (C8 x C2)"
+gap> StructureDescription(SmallGroup(256,48));
+"((C4 x C2) : C16) : C2"
+gap> StructureDescription(SmallGroup(256,49));
+"(C4 x C2) . ((C2 x C2 x C2) : C4) = (C4 x C2 x C2) . (C8 x C2)"
+gap> StructureDescription(SmallGroup(256,50));
+"(C4 x C4) : C16"
+gap> StructureDescription(SmallGroup(256,51));
+"(C4 x C4) : C16"
+gap> StructureDescription(SmallGroup(256,52));
+"((C4 x C2) : C2) : C16"
+gap> StructureDescription(SmallGroup(256,53));
+"(C4 x C2) . ((C2 x C2 x C2) : C4) = (C4 x C2 x C2) . (C8 x C2)"
+gap> StructureDescription(SmallGroup(256,54));
+"(C4 x C2) . ((C2 x C2 x C2) : C4) = (C4 x C2 x C2) . (C8 x C2)"
+gap> StructureDescription(SmallGroup(256,56));
+"(C16 x C8) : C2"
+gap> StructureDescription(SmallGroup(256,57));
+"Q16 : C16"
+gap> StructureDescription(SmallGroup(256,58));
+"(C8 : C16) : C2"
+gap> StructureDescription(SmallGroup(256,59));
+"Q16 : C16"
+gap> StructureDescription(SmallGroup(256,64));
+"(((C16 x C2) : C2) : C2) : C2"
+gap> StructureDescription(SmallGroup(256,80));
+"(C8 : C16) : C2"
+gap> StructureDescription(SmallGroup(256,84));
+"(C8 : C16) : C2"
+gap> StructureDescription(SmallGroup(256,87));
+"C16 : C16"
+gap> StructureDescription(SmallGroup(256,88));
+"C16 : C16"
+gap> StructureDescription(SmallGroup(256,89));
+"C16 : C16"
+gap> StructureDescription(SmallGroup(256,90));
+"((C16 x C2) : C4) : C2"
+gap> StructureDescription(SmallGroup(256,93));
+"((C16 : C2) : C4) : C2"
+gap> StructureDescription(SmallGroup(256,95));
+"((C16 : C2) : C4) : C2"
+gap> StructureDescription(SmallGroup(256,96));
+"(C2 x C2) . ((C4 : C8) : C2) = (C4 x C4) . (C8 x C2)"
+gap> StructureDescription(SmallGroup(256,97));
+"((C16 x C2) : C4) : C2"
+gap> StructureDescription(SmallGroup(256,98));
+"((C8 x C2) : C8) : C2"
+gap> StructureDescription(SmallGroup(256,99));
+"(C2 x Q16) : C8"
+gap> StructureDescription(SmallGroup(256,100));
+"((C16 x C2) : C4) : C2"
+gap> StructureDescription(SmallGroup(256,101));
+"(C2 x Q16) : C8"
+gap> StructureDescription(SmallGroup(256,102));
+"((C8 x C2) : C8) : C2"
+gap> StructureDescription(SmallGroup(256,104));
+"((C16 x C2) : C4) : C2"
+gap> StructureDescription(SmallGroup(256,105));
+"(C2 x C2) . ((C8 : C4) : C2) = (C4 x C4) . (C8 x C2)"
+gap> StructureDescription(SmallGroup(256,106));
+"(C4 : C4) : C16"
+gap> StructureDescription(SmallGroup(256,107));
+"(C8 : C4) : C8"
+gap> StructureDescription(SmallGroup(256,108));
+"(C8 : C4) : C8"
+gap> StructureDescription(SmallGroup(256,109));
+"(C8 : C4) : C8"
+gap> StructureDescription(SmallGroup(256,113));
+"(C8 : C4) : C8"
+gap> StructureDescription(SmallGroup(256,114));
+"(C8 : C4) : C8"
+gap> StructureDescription(SmallGroup(256,115));
+"(C8 : C4) : C8"
+gap> StructureDescription(SmallGroup(256,116));
+"(C2 x Q8) : C16"
+gap> StructureDescription(SmallGroup(256,117));
+"((C2 x C2) . (C2 x C2 x C2)) : C8"
+gap> StructureDescription(SmallGroup(256,121));
+"(C4 x C2) . ((C2 x C2 x C2) : C4) = (C4 x C2 x C2) . (C8 x C2)"
+gap> StructureDescription(SmallGroup(256,124));
+"(C16 x C2) : C8"
+gap> StructureDescription(SmallGroup(256,125));
+"(C16 x C2) : C8"
+gap> StructureDescription(SmallGroup(256,126));
+"(C16 : C2) : C8"
+gap> StructureDescription(SmallGroup(256,127));
+"(C16 : C2) : C8"
+gap> StructureDescription(SmallGroup(256,130));
+"(C16 x C4) : C4"
+gap> StructureDescription(SmallGroup(256,131));
+"(C16 : C4) : C4"
+gap> StructureDescription(SmallGroup(256,133));
+"(C8 x C2) : C16"
+gap> StructureDescription(SmallGroup(256,134));
+"(C4 x C2) . ((C4 x C2) : C4) = (C4 x C2) . (C8 x C4)"
+gap> StructureDescription(SmallGroup(256,136));
+"(C4 : C16) : C4"
+gap> StructureDescription(SmallGroup(256,139));
+"(C8 x C2) : C16"
+gap> StructureDescription(SmallGroup(256,140));
+"(C4 x C2) . ((C4 x C2) : C4) = (C4 x C2) . (C8 x C4)"
+gap> StructureDescription(SmallGroup(256,151));
+"(C8 : C2) : C16"
+gap> StructureDescription(SmallGroup(256,159));
+"(C8 : C8) : C4"
+gap> StructureDescription(SmallGroup(256,160));
+"(C4 . D8 = C4 . (C4 x C2)) : C8"
+gap> StructureDescription(SmallGroup(256,161));
+"(C4 . D8 = C4 . (C4 x C2)) : C8"
+gap> StructureDescription(SmallGroup(256,162));
+"(C8 : C8) : C4"
+gap> StructureDescription(SmallGroup(256,163));
+"(C8 : C8) : C4"
+gap> StructureDescription(SmallGroup(256,164));
+"(C4 . D8 = C4 . (C4 x C2)) : C8"
+gap> StructureDescription(SmallGroup(256,165));
+"(C4 . D8 = C4 . (C4 x C2)) : C8"
+gap> StructureDescription(SmallGroup(256,166));
+"(C8 : C8) : C4"
+gap> StructureDescription(SmallGroup(256,167));
+"(C8 . D8 = C4 . (C8 x C2)) : C4"
+gap> StructureDescription(SmallGroup(256,168));
+"(C8 . D8 = C4 . (C8 x C2)) : C4"
+gap> StructureDescription(SmallGroup(256,169));
+"(C8 . D8 = C4 . (C8 x C2)) : C4"
+gap> StructureDescription(SmallGroup(256,170));
+"(C8 . D8 = C4 . (C8 x C2)) : C4"
+gap> StructureDescription(SmallGroup(256,171));
+"((C16 x C2) : C2) : C4"
+gap> StructureDescription(SmallGroup(256,172));
+"((C16 x C2) : C2) : C4"
+gap> StructureDescription(SmallGroup(256,173));
+"((C16 x C2) : C2) : C4"
+gap> StructureDescription(SmallGroup(256,174));
+"((C16 x C2) : C2) : C4"
+gap> StructureDescription(SmallGroup(256,179));
+"((C16 : C2) : C2) : C4"
+gap> StructureDescription(SmallGroup(256,180));
+"((C16 : C2) : C2) : C4"
+gap> StructureDescription(SmallGroup(256,181));
+"((C16 : C2) : C2) : C4"
+gap> StructureDescription(SmallGroup(256,182));
+"((C16 : C2) : C2) : C4"
+gap> StructureDescription(SmallGroup(256,183));
+"(C8 x C2) : C16"
+gap> StructureDescription(SmallGroup(256,184));
+"(C4 x C2) . ((C4 x C2) : C4) = (C4 x C2) . (C8 x C4)"
+gap> StructureDescription(SmallGroup(256,185));
+"(C4 x C2) . ((C4 x C2) : C4) = (C2 x C2 x C2) . (C8 x C4)"
+gap> StructureDescription(SmallGroup(256,186));
+"(C4 x C4) . ((C4 x C2) : C2) = (C4 x C2) . (C8 x C4)"
+gap> StructureDescription(SmallGroup(256,187));
+"((C16 x C2) : C2) : C4"
+gap> StructureDescription(SmallGroup(256,197));
+"(C8 : C2) : C16"
+gap> StructureDescription(SmallGroup(256,218));
+"((C4 : C4) : C4) : C4"
+gap> StructureDescription(SmallGroup(256,221));
+"((C4 : C4) : C4) : C4"
+gap> StructureDescription(SmallGroup(256,242));
+"(C2 x (C8 : C4)) : C4"
+gap> StructureDescription(SmallGroup(256,246));
+"(C2 x (C8 : C4)) : C4"
+gap> StructureDescription(SmallGroup(256,250));
+"(C2 x (C8 : C4)) : C4"
+gap> StructureDescription(SmallGroup(256,256));
+"(C8 . D8 = C4 . (C8 x C2)) : C4"
+gap> StructureDescription(SmallGroup(256,257));
+"(C8 . D8 = C4 . (C8 x C2)) : C4"
+gap> StructureDescription(SmallGroup(256,328));
+"(((C16 : C2) : C2) : C2) : C2"
+gap> StructureDescription(SmallGroup(256,329));
+"C2 . ((((C8 x C2) : C2) : C2) : C2) = (C2 x C2 x C2 x C2) . (C8 x C2)"
+gap> StructureDescription(SmallGroup(256,330));
+"(((C16 : C2) : C2) : C2) : C2"
+gap> StructureDescription(SmallGroup(256,331));
+"C2 . ((((C8 x C2) : C2) : C2) : C2) = (C4 x C2 x C2) . (C8 x C2)"
+gap> StructureDescription(SmallGroup(256,344));
+"(C4 . ((C2 x C2 x C2) : C4) = (C4 x C2) . (C8 x C2)) : C2"
+gap> StructureDescription(SmallGroup(256,345));
+"(C4 . ((C2 x C2 x C2) : C4) = (C4 x C2) . (C8 x C2)) : C2"
+gap> StructureDescription(SmallGroup(256,348));
+"C4 . ((C2 x Q8) : C4) = (C4 x C4) . (C8 x C2)"
+gap> StructureDescription(SmallGroup(256,349));
+"C4 . ((C2 x Q8) : C4) = (C4 x C4) . (C8 x C2)"
+gap> StructureDescription(SmallGroup(256,356));
+"C4 . ((C4 x C4) : C4) = (C4 x C4) . (C8 x C2)"
+gap> StructureDescription(SmallGroup(256,357));
+"C4 . ((C4 x C4) : C4) = (C4 x C4) . (C8 x C2)"
+gap> StructureDescription(SmallGroup(256,361));
+"C4 . (((C2 x C2 x C2) : C4) : C2) = (C4 x C4) . (C8 x C2)"
+gap> StructureDescription(SmallGroup(256,362));
+"C4 . (((C2 x C2 x C2) : C4) : C2) = (C4 x C4) . (C8 x C2)"
+gap> StructureDescription(SmallGroup(256,384));
+"(((C16 : C2) : C2) : C2) : C2"
